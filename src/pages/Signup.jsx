@@ -1,0 +1,79 @@
+import React from "react";
+import { useForm } from "react-hook-form";
+
+const Signup = () => {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
+  return (
+    <div>
+      <h2>Sign Up</h2>
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <div>
+          <label htmlFor="firstName">First Name</label>
+          <input
+            type="text"
+            placeholder="Enter Your First Name"
+            id="firstName"
+            {...register("firstName", { required: "firstName is required" })}
+          />
+          {errors.firstName && (
+            <p className="error">{errors.firstName.message}</p>
+          )}
+        </div>
+        <div>
+          <label htmlFor="lastName">Last Name</label>
+          <input
+            type="text"
+            placeholder="Enter Your Last Name"
+            id="lastName"
+            {...register("lastName", { required: "LastName is required" })}
+          />
+          {errors.lastName && (
+            <p className="error">{errors.lastName.message}</p>
+          )}
+        </div>
+        <div>
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            placeholder="Enter Your Email"
+            id="email"
+            {...register("email", { required: "Email is required" })}
+          />
+          {errors.email && <p className="error">errors.email.message</p>}
+        </div>
+        <div>
+          <label htmlFor="password">Password</label>
+          <input
+            type="password"
+            placeholder="Enter Your Password"
+            id="password"
+            {...register("passowrd", { required: "Password is required" })}
+          />
+          {errors.password && <p className="error">errors.password.message</p>}
+        </div>
+        <div>
+          <label htmlFor="confirmpassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmpassword"
+            placeholder="Enter Your ConfirmPassword"
+            {...register("confirmpassword", {
+              required: "ConfirmPassword is required",
+            })}
+          />
+          {errors.confirmpassword && (
+            <p className="error">errors.confirmpassword.message</p>
+          )}
+        </div>
+        <button onClick={handleSubmit}>Register</button>
+      </form>
+    </div>
+  );
+};
+
+export default Signup;
