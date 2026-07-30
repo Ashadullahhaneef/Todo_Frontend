@@ -1,15 +1,26 @@
 import React from "react";
 import { useForm } from "react-hook-form";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
 
 const Signup = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const onSubmit = (data) => {};
+  dispatch(signup(data, navigate));
+
+
   const {
     register,
     handleSubmit,
     watch,
     formState: { errors },
   } = useForm();
+
   return (
-    <div>
+    <div className="auth-container">
       <h2>Sign Up</h2>
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
@@ -70,7 +81,7 @@ const Signup = () => {
             <p className="error">errors.confirmpassword.message</p>
           )}
         </div>
-        <button onClick={handleSubmit}>Register</button>
+        <button type="submit">Register</button>
       </form>
     </div>
   );
