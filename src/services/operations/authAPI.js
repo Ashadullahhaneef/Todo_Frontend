@@ -1,9 +1,10 @@
 import { toast } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoading } from "../../slices/authSlice";
+import { setLoading, setToken } from "../../slices/authSlice";
 import { apiConnector } from "../apiconnector";
 import { authendpoints } from "../api";
 import { setUser } from "../../slices/profileSlice";
+import { setTodos } from "../../slices/todoSlice";
 
 const { SIGNUP_API, LOGIN_API } = authendpoints;
 
@@ -27,5 +28,40 @@ export const signup = (data, navigate) => {
     }
     dispatch(setLoading(false));
     toast.dismiss(toastId);
+  };
+};
+
+export const login = (data, navigate) => {
+  return async (dispatch) => {
+    const toastId = toast.loading("Loading...");
+    dispatch(setLoading(true));
+    try {
+      const response = await apiConnector("POST", LOGIN_API, data);
+      console.log("login_api response", response);
+      if (!response.data.success) {
+        throw new Error(response.data.message);
+      }
+      toast.success("Login Successful");
+      dispatch(setUser(response.data.user));
+      dispatch(setToken(response.data.token));
+      localStorage.setItem("token", JSON.stringify(response.data.token));
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+    } catch (error) {
+      console.log("Login_API has some error", error);
+      toast.error(error.response?.data?.message || "Login Failed");
+    }
+    dispatch(setLoading(false));
+    toast.dismiss(toastId);
+  };
+};
+
+export const logout = (navigate) => {
+  return async (dispatch) => {
+    dispatch(setToken(null));
+    dispatch(setUser(null));
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    toast.success("Logged Out Succuessfully");
+    navigate("/login");
   };
 };

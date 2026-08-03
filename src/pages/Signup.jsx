@@ -2,15 +2,15 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-
+import { signup } from "../services/operations/authAPI";
 
 const Signup = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const onSubmit = (data) => {};
-  dispatch(signup(data, navigate));
-
+  const onSubmit = (data) => {
+    dispatch(signup(data, navigate));
+  };
 
   const {
     register,
@@ -83,6 +83,9 @@ const Signup = () => {
         </div>
         <button type="submit">Register</button>
       </form>
+      <p>
+        Already Have An Account? <Link to={"/login"}>Login</Link>
+      </p>
     </div>
   );
 };
