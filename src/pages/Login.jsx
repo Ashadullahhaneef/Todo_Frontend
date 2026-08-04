@@ -10,6 +10,10 @@ const {
   formState: { errors },
 } = useForm();
 
+const onSubmit = (data) => {
+  dispatch(login(data, navigate));
+};
+
 const login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();

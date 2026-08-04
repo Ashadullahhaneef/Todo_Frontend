@@ -8,7 +8,7 @@ const { CREATETODO_API, DELETETODO_API, GETALLTODOS_API, UPDATETODO_API } =
   todoendpoints;
 
 const authHeader = (token) => ({ Authorization: `Bearer ${token}` });
-export const createtodo = (data, token, todos) => {
+export const createTodo = (data, token, todos) => {
   const dispatch = useDispatch();
 
   return async (dispatch) => {
@@ -62,4 +62,30 @@ export const updateTodo = (todoId, updates, token, todos) => {
     dispatch(setLoading(false));
     toast.dismiss(toastId);
   };
+};
+
+export const getAllTodos = (token) => {
+  const dispatch = useDispatch();
+  return async (dispatch) => {
+    const toastId = toast.loading("Loading...");
+    dispatch(setLoading(true));
+    try{
+      const response = await apiConnector("GET",GETALLTODOS_API,authHeader(token))
+      if(!response.data.success){
+        throw new Error(response.data.message)
+      }
+      toast.success("All Todos found successfully");
+      dispatch(setTodos(response.data.data));
+    }catch(error){
+      console.log("Get All Todos Error...",error);
+      console.log(error?.response?.data?.message || "All Todos Not Found");
+    }
+    dispatch(setLoading(false));
+    toast.dismiss(toastId);
+  }
+};
+
+export const deleteTodo = (todoId,token,todos) => {
+   const toastId = toast.loading("Loading");
+   dispatch(setLoading(true));
 };
