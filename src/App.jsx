@@ -1,14 +1,27 @@
 import { useState } from "react";
 import "./App.css";
-import { routes, route } from "react-router-dom";
+import { Login } from "./pages/Login";
+import { Signup } from "./pages/Signup";
+import { Dashboard } from "./pages/Dashboard";
+import { Routes, Route } from "react-router-dom";
+import { PrivateRoute } from "./components/core/Auth/PrivateRoute";
+
 
 function App() {
   return (
     <div className="min-h-screen bg-gray-800 text-white">
-      <routes>
-        <route to="/login">Login</route>
-        <route to="/signup">Signup</route>
-      </routes>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/"
+          element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          }
+        />
+      </Routes>
     </div>
   );
 }

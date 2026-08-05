@@ -3,13 +3,14 @@ import { setLoading, setTodos } from "../../slices/todoSlice";
 import { useDispatch } from "react-redux";
 import { apiConnector } from "../apiconnector";
 
-const { todoendpoints } = require("../api");
+import { todoendpoints } from "../api";
+
 const { CREATETODO_API, DELETETODO_API, GETALLTODOS_API, UPDATETODO_API } =
   todoendpoints;
 
 const authHeader = (token) => ({ Authorization: `Bearer ${token}` });
+
 export const createTodo = (data, token, todos) => {
-  const dispatch = useDispatch();
 
   return async (dispatch) => {
     const toastId = toast.loading("Loading....");
@@ -25,7 +26,7 @@ export const createTodo = (data, token, todos) => {
         throw new Error(response.data.message);
       }
       toast.success("Todo Create Successfully");
-      dispatch(setTodos(response.data.data));
+      dispatch(setTodos([response.data.data,...todos]));
     } catch (error) {
       console.log("Create Todo Error", error);
       console.log(error?.response?.data?.message || "New Todo Not Created!");
@@ -37,14 +38,13 @@ export const createTodo = (data, token, todos) => {
 };
 
 export const updateTodo = (todoId, updates, token, todos) => {
-  const dispatch = useDispatch();
   return async (dispatch) => {
     const toastId = toast.loading("Loading");
     dispatch(setLoading(true));
     try {
       const response = await apiConnector(
         "PUT",
-        "UPDATETODO_API",
+        UPDATETODO_API,
         { todoId, ...updates },
         authHeader(token),
       );
@@ -65,14 +65,15 @@ export const updateTodo = (todoId, updates, token, todos) => {
 };
 
 export const getAllTodos = (token) => {
-  const dispatch = useDispatch();
   return async (dispatch) => {
     const toastId = toast.loading("Loading...");
+    console.log(`token = ${token}`)
     dispatch(setLoading(true));
     try {
       const response = await apiConnector(
         "GET",
         GETALLTODOS_API,
+        null,
         authHeader(token),
       );
       if (!response.data.success) {
@@ -90,7 +91,6 @@ export const getAllTodos = (token) => {
 };
 
 export const deleteTodo = (todoId, token, todos) => {
-  const dispatch = useDispatch();
   return async (dispatch) => {
     const toastId = toast.loading("Loading");
     dispatch(setLoading(true));

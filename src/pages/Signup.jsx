@@ -1,10 +1,10 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { signup } from "../services/operations/authAPI";
 
-const Signup = () => {
+export const Signup = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -55,7 +55,7 @@ const Signup = () => {
             id="email"
             {...register("email", { required: "Email is required" })}
           />
-          {errors.email && <p className="error">errors.email.message</p>}
+          {errors.email && <p className="error">{errors.email.message}</p>}
         </div>
         <div>
           <label htmlFor="password">Password</label>
@@ -63,22 +63,22 @@ const Signup = () => {
             type="password"
             placeholder="Enter Your Password"
             id="password"
-            {...register("passowrd", { required: "Password is required" })}
+            {...register("password", { required: "Password is required" })}
           />
-          {errors.password && <p className="error">errors.password.message</p>}
+          {errors.password && <p className="error">{errors.password.message}</p>}
         </div>
         <div>
-          <label htmlFor="confirmpassword">Confirm Password</label>
+          <label htmlFor="confirmPassword">Confirm Password</label>
           <input
             type="password"
-            id="confirmpassword"
+            id="confirmPassword"
             placeholder="Enter Your ConfirmPassword"
-            {...register("confirmpassword", {
+            {...register("confirmPassword", {
               required: "ConfirmPassword is required",
             })}
           />
           {errors.confirmpassword && (
-            <p className="error">errors.confirmpassword.message</p>
+            <p className="error">{errors.confirmpassword.message}</p>
           )}
         </div>
         <button type="submit">Register</button>

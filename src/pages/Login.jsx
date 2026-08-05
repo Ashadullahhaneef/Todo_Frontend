@@ -3,23 +3,24 @@ import { useNavigate, Link } from "react-router-dom";
 import { login } from "../services/operations/authAPI";
 import { useForm } from "react-hook-form";
 
-const {
-  register,
-  handleSubmit,
-  watch,
-  formState: { errors },
-} = useForm();
-
-const onSubmit = (data) => {
-  dispatch(login(data, navigate));
-};
-
-const login = () => {
+export const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = (data) => {
+    dispatch(login(data, navigate));
+  };
+
   return (
     <div className="auth-container">
-      <form onSubmit={handleSubmit(onSubmt)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         <div>
           <label htmlFor="email">Email</label>
           <input
@@ -45,7 +46,7 @@ const login = () => {
         <button type="submit">Login</button>
       </form>
       <p>
-        New Here? <Link to={"/login"}>Create An Account</Link>
+        New Here? <Link to="/signup">Create An Account</Link>
       </p>
     </div>
   );

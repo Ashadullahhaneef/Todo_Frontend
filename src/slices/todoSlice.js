@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { setLoading } from "./authSlice";
 
 const initialState = {
   loading: false,
@@ -11,7 +10,7 @@ const todoSlice = createSlice({
   initialState,
   reducers: {
     setLoading(state, value) {
-      state.laoding = value.payload;
+      state.loading = value.payload;
     },
     setTodos(state, value) {
       state.todos = value.payload;

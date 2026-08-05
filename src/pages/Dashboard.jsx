@@ -12,22 +12,24 @@ import {
 
 import { logout } from "../services/operations/authAPI";
 
-const {
-  register,
-  handleSubmit,
-  setValue,
-  reset,
-  formState: { errors },
-} = useForm();
-
-const Dashboard = () => {
+export const Dashboard = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [editingId, setEditingId] = useState(null);
   const { todos, loading } = useSelector((state) => state.todo);
   const { token } = useSelector((state) => state.auth);
+  const { user } = useSelector((state) => state.profile);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm();
 
   useEffect(() => {
+    // console.log(`token get by todoSlice = ${token}`);
     dispatch(getAllTodos(token));
   }, []);
 
@@ -46,7 +48,9 @@ const Dashboard = () => {
     setValue("description", todo.description);
   };
   const toggleComplete = (todo) => {
-    dispatch(updateTodo(todo._id, { completed: !todo.completed }.token, todos));
+    dispatch(
+      updateTodo(todo._id, { completed: !todo.completed }, token, todos),
+    );
   };
   const handleLogout = () => {
     dispatch(logout(navigate));
@@ -55,12 +59,12 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       <div className="dashboard-header">
-        <h2>Hii, {user?.name}</h2>
+        <h2>Hii, {user?.firstName}</h2>
         <button onClick={handleLogout}>Logout</button>
       </div>
       <form onSubmit={handleSubmit(onSubmit)}>
         <div>
-          <label htmlFor="title"></label>
+          <label htmlFor="title">Title</label>
           <input
             placeholder="Enter Todo Title"
             type="text"
@@ -100,7 +104,7 @@ const Dashboard = () => {
               <div onClick={() => toggleComplete(todo)}>
                 <button onClick={() => handleEdit(todo)}>Edit</button>
                 <button
-                  onClick={() => dispatch(deleteTodo(todo_.id, token, todos))}
+                  onClick={() => dispatch(deleteTodo(todo._id, token, todos))}
                 >
                   Delete
                 </button>
